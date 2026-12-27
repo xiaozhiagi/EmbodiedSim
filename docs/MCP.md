@@ -1,6 +1,6 @@
 # Connect EmbodiedSim over MCP
 
-[English README](../README.md) · [中文说明](../README.zh-CN.md) · [Privacy](PRIVACY.md) · [Security](../.github/SECURITY.md)
+[English README](../README.md) · [中文说明](README_zh-CN.md) · [Privacy](PRIVACY.md) · [Security](../.github/SECURITY.md)
 
 Use a local **stdio** client. The CLI starts or reuses the simulation service and launches the adapter. `http://127.0.0.1:20110` serves the browser and HTTP API, not an MCP endpoint. Reserve stdout for MCP messages.
 

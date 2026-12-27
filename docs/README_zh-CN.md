@@ -1,6 +1,6 @@
 # EmbodiedSim
 
-[English](README.md) | 简体中文 | [npm](https://www.npmjs.com/package/embodied-sim) | [MCP 接入指南](docs/MCP.md)
+[English](../README.md) | 简体中文 | [npm](https://www.npmjs.com/package/embodied-sim) | [MCP 接入指南](MCP.md)
 
 在本机用 MuJoCo 仿真 Panda 机械臂。你可以在浏览器里观察 Python、HTTP 或 MCP 客户端操作的同一个仿真世界。每个任务的物理状态、控制权和轨迹相互独立。
 
@@ -46,9 +46,9 @@ npx -y embodied-sim@latest
 2. 打开 [http://127.0.0.1:20110/](http://127.0.0.1:20110/)，找到「夹爪演示」并点击「进入」。保持只读，不要点击「获取控制权」，让智能体操作机械臂。
 3. 在同一对话中继续说：「在刚才的任务中，让夹爪闭合并保持 30 个控制周期，再张开 30 个控制周期。」此时可在控制台观察腕部相机画面和夹爪开度变化。
 
-权限和调用示例详见 [MCP 接入指南](docs/MCP.md)，也可在[工具中心](http://127.0.0.1:20110/#tools)查看参数。
+权限和调用示例详见 [MCP 接入指南](MCP.md)，也可在[工具中心](http://127.0.0.1:20110/#tools)查看参数。
 
-![Panda 仿真控制台](docs/console.png)
+![Panda 仿真控制台](console.png)
 
 ## 全局安装
 
@@ -72,7 +72,7 @@ embodied-sim start
 
 在[仿真列表](http://127.0.0.1:20110/#simulations)创建或查看任务。
 
-![仿真列表](docs/simulations.png)
+![仿真列表](simulations.png)
 
 **停止或重启服务前，请先完成任务。** 只有已完成的任务会持久化。默认存档目录 `~/.embodied-sim/simulations` 保存最终图像、状态和当前回合的轨迹。删除任务也会删除对应存档。
 
@@ -91,6 +91,6 @@ with client.connect(role='observer') as env:
 
 ## 项目信息
 
-[隐私说明](docs/PRIVACY.md) · [贡献指南](.github/CONTRIBUTING.md) · [安全政策](.github/SECURITY.md) · [第三方声明](docs/THIRD_PARTY_NOTICES.md)
+[隐私说明](PRIVACY.md) · [贡献指南](../.github/CONTRIBUTING.md) · [安全政策](../.github/SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
-[Apache-2.0 许可证](LICENSE)。第三方组件保留各自的许可证。
+[Apache-2.0 许可证](../LICENSE)。第三方组件保留各自的许可证。

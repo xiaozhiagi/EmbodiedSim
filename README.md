@@ -1,6 +1,6 @@
 # EmbodiedSim
 
-English | [简体中文](README.zh-CN.md) | [npm](https://www.npmjs.com/package/embodied-sim) | [MCP guide](docs/MCP.md)
+English | [简体中文](docs/README_zh-CN.md) | [npm](https://www.npmjs.com/package/embodied-sim) | [MCP guide](docs/MCP.md)
 
 Run a simulated Panda arm locally in MuJoCo. Watch the robot in a browser while a Python, HTTP or MCP client interacts with the same simulation. Each simulation has its own physics state, control lease and trajectory.
 

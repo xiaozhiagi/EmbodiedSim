@@ -35,6 +35,7 @@ MUJOCO_LOG.TXT
 /log.md
 /docs/*
 !/docs/MCP.md
+!/docs/README_zh-CN.md
 !/docs/PRIVACY.md
 !/docs/THIRD_PARTY_NOTICES.md
 !/docs/console.png
