@@ -1,0 +1,22 @@
+{
+  "name": "embodied-sim",
+  "version": "0.1.1",
+  "description": "Local Panda simulation console and MCP stdio server",
+  "license": "Apache-2.0",
+  "repository": {"type":"git", "url":"git+https://github.com/xiaozhiagi/EmbodiedSim.git"},
+  "homepage": "https://github.com/xiaozhiagi/EmbodiedSim#readme",
+  "bugs": {"url":"https://github.com/xiaozhiagi/EmbodiedSim/issues"},
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "bin": {"embodied-sim": "bin/embodied-sim.js"},
+  "embodiedSim": {"port": 20110},
+  "scripts": {"start": "node bin/embodied-sim.js start", "test": "node --test tests/*.test.js"},
+  "files": [
+    "bin/*.js", "cli/*.js", "src/**/*.py", "scripts/*.py", "requirements.lock",
+    "src/web/*.js", "src/web/index.html", "src/web/style.css", "src/web/LICENSE.*",
+    "assets/panda/LICENSE", "assets/panda/README.md", "assets/panda/panda.xml",
+    "assets/panda/assets/*.obj", "assets/panda/assets/*.stl",
+    "README.zh-CN.md", "docs/MCP.md", "docs/console.png", "docs/simulations.png",
+    "docs/PRIVACY.md", "docs/THIRD_PARTY_NOTICES.md", ".github/SECURITY.md", ".github/CONTRIBUTING.md"
+  ]
+}

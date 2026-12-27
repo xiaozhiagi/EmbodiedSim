@@ -1,0 +1,296 @@
+:root {
+  --line: #d8e0e2;
+  --muted: #54686e;
+  --accent: #00766c;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font: 14px/1.5 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #192c32;
+  background: #eff2f3;
+}
+* { box-sizing: border-box; }
+body, h1, h2, dl, dd, figure, p { margin: 0; }
+header { position: sticky; top: 0; z-index: 10; background: white; border-bottom: 1px solid var(--line); }
+.toolbar, main { max-width: 1600px; margin: auto; padding: 0 24px; }
+.toolbar, h2, figcaption, .session { display: flex; align-items: center; }
+.toolbar { min-height: 72px; gap: 18px; flex-wrap: wrap; padding-block: 12px; }
+h1 { font-size: 20px; border-left: 4px solid var(--accent); padding-left: 10px; }
+small, dt { font-size: 12px; font-weight: 500; color: var(--muted); }
+h1 small { margin-left: 6px; font-size: 14px; }
+#status { font-size: 13px; color: var(--muted); }
+#status::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 2px; }
+#status:is(.ok,.connected,.online) { color: var(--accent); }
+#status.error, #message.error { color: #b12b2b; }
+.session { margin-left: auto; }
+main[hidden], .session[hidden], .archived figure:first-child { display: none; }
+.cameras.archived { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#simList:not([hidden]) { display:block; padding-block:24px; }
+.listHead, #createTask { display:flex; align-items:center; flex-wrap:wrap; gap:10px; justify-content:space-between; }
+.listHead h2 {font-size:18px;}
+#createTask input {width:200px;max-width:100%;padding:9px;border:1px solid var(--line);border-radius:5px;font:inherit;}
+#createTask button {background:var(--accent);color:white;}
+.tableWrap {overflow:auto;margin-top:16px;background:white;border-block:1px solid var(--line);}
+#simList table {width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;}
+#simList :is(th,td) {padding:14px 16px;border-bottom:1px solid var(--line);}
+#simList th {font-size:13px;background:#f8fafb;color:var(--muted);}
+#simList td:first-child {white-space:normal;overflow-wrap:anywhere;min-width:140px;max-width:350px;}
+#simList a {color:var(--accent);font-weight:600;text-decoration:none;}
+#simList a:hover {text-decoration:underline;}
+#simList tbody tr:hover {background:#f5faf9;}
+#simList td button {border:0;background:transparent;margin-left:8px;padding:5px;}
+#simList td button:hover {background:#e3f5f1;}
+#listError, #simList td button:last-child, td.error {color:#aa3131;}
+#emptyList {text-align:center;padding:48px;color:var(--muted);}
+td.running {color:var(--accent);} td.paused {color:#965a06;}
+h1 {overflow-wrap:anywhere;}
+nav { display: flex; gap: 4px; }
+nav a { color: var(--muted); font-weight: 600; padding: 8px 10px; text-decoration: none; border-radius: 5px; }
+nav a:hover, nav a[aria-current] { color: var(--accent); background: #e3f5f1; }
+#toolsView { grid-template: auto / minmax(330px,3fr) minmax(0,3fr) minmax(0,4fr); gap: 1px; }
+#toolList h3 { color:var(--muted); font-size:13px; margin:14px 0 5px; }
+#toolList button { display:flex; align-items:center; width:100%; gap:8px; min-height:35px; text-align:left; background:white; border:0; padding:6px; font-size:13px; color:inherit; }
+#toolList button:hover { background:#f3f6f7; }
+#toolList button[aria-pressed=true] { background:#e3f5f1; color:var(--accent); }
+#toolList code { margin-left:auto; font:12px var(--mono); color:var(--muted); white-space:normal; }
+#toolList small { flex:none; }
+#toolList small.write { color:#a15028; }
+@media(max-width:400px){ #toolList button { flex-wrap:wrap; } #toolList code { order:3; width:100%; } #toolList small { margin-left:auto; } }
+#tutorialView:not([hidden]) {display:block;max-width:940px;background:white;padding:24px;overflow-wrap:anywhere;line-height:1.7;}
+#tutorialView h2 {font-size:20px;}
+#tutorialView h3 {margin:0 0 8px;font-size:16px;}
+#tutorialView section {border-top:1px solid var(--line);margin-top:20px;padding-top:16px;}
+#tutorialView p, #tutorialView details {margin-top:10px;}
+#tutorialView pre {background:#f3f6f7;padding:14px;white-space:pre-wrap;font:13px/1.6 var(--mono);overflow-wrap:anywhere;}
+#tutorialView summary, #tutorialView a {cursor:pointer;color:var(--accent);font-weight:600;}
+#guidePath {display:block;width:100%;text-align:left;margin:5px 0 10px;}
+.guideMode {display:flex;align-items:center;gap:8px;cursor:pointer;}
+#guideWrite {min-height:0;width:17px;height:17px;flex:none;accent-color:var(--accent);margin:0;}
+#copyGuide:enabled {background:var(--accent);color:white;}
+#guideFeedback {color:var(--muted);font-size:13px;}
+@media(max-width:540px){ #tutorialView:not([hidden]) {padding:14px;} nav {flex-wrap:wrap;} nav a {padding-inline:6px;} }
+#toolsView section { padding: 18px; background: white; overflow-wrap: anywhere; }
+#toolsView section > * + *, #toolResult > * { margin-top: 12px; }
+#toolsView :is(select, textarea) { display: block; width: 100%; min-height: 42px; padding: 9px; border: 1px solid #bdcbd0; border-radius: 5px; background: white; color: inherit; font: inherit; }
+#toolsView textarea, #toolsView pre { font: 14px/1.6 var(--mono); }
+#toolsView textarea { resize: vertical; }
+#toolsView pre { white-space: pre-wrap; background: #f3f6f7; padding: 12px; max-height: 55vh; overflow: auto; }
+#toolsView summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+#toolsView details { padding-block: 12px; border-block: 1px solid var(--line); }
+#toolsView p { color: var(--muted); }
+#toolsView .error, #toolAccess.write { color: #ab2828; }
+#callTool { width: 100%; }
+#callTool:enabled { background: var(--accent); color: white; }
+#callTool:enabled:hover { background: #005d55; }
+#toolResult img { display: block; max-width: 100%; height: auto; }
+@media (max-width: 860px) {
+  #toolsView { grid-template: auto / minmax(0,1fr); }
+  #toolsView section { padding: 12px; }
+  #toolsView :is(select, textarea) { font-size: 16px; }
+}
+@media(max-width:400px){ h1 small { display:none; } }
+.session div { min-width: 90px; border-left: 1px solid var(--line); padding-inline: 18px; }
+dd, input, #joints, #events, #traceCount, figcaption small { font-family: var(--mono); }
+dd { font-weight: 600; overflow-wrap: anywhere; }
+main {
+  display: grid;
+  /* 画面独占首行，控制区不挤占相机宽度。 */
+  grid-template-columns: minmax(0,1fr) minmax(410px,36%);
+  grid-template-areas: 'cameras cameras' 'telemetry controls' 'log controls';
+  grid-template-rows: auto auto 1fr;
+  gap: 12px;
+  padding-block: 12px;
+}
+main > *, figure, .readings div { min-width: 0; }
+.cameras { grid-area: cameras; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+figure, aside, .telemetry, .log { background: white; border: 1px solid var(--line); border-radius: 6px; }
+figure { overflow: hidden; }
+h2, figcaption { justify-content: space-between; font-size: 15px; font-weight: 650; gap: 6px; }
+figcaption { padding: 8px 12px; min-height: 38px; }
+figcaption small { font-size: 11px; }
+#overview.orbit { cursor: grab; touch-action: none; }
+#overview.orbit:active { cursor: grabbing; }
+#orbitReset:not([hidden]) { display:grid; place-items:center; width:28px; height:28px; min-height:28px; padding:0; border:0; color:var(--accent); }
+figure:first-child figcaption { padding-block:5px; }
+canvas { width: 100%; height: auto; aspect-ratio: 4/3; display: block; background: #202c30; }
+.telemetry { grid-area: telemetry; }
+.telemetry, .log, aside section { padding: 16px 18px; }
+.readings, #joints { display: grid; gap: 8px; margin-top: 12px; }
+.readings { grid-template-columns: repeat(4,minmax(0,1fr)); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 14px; }
+.readings dd { font-size: 20px; color: var(--accent); }
+#joints { grid-template-columns: repeat(7,minmax(0,1fr)); font-size: 13px; overflow-wrap: anywhere; }
+#joints > * { background: #f3f6f7; padding: 7px 4px; text-align: center; min-width: 0; }
+#joints:empty::before, #events:empty::before { content: 'Waiting for data'; color: var(--muted); grid-column: 1/-1; }
+html:lang(zh) :is(#joints,#events):empty::before { content: '等待数据'; }
+.log { grid-area: log; }
+#events { margin-top: 10px; max-height: 180px; overflow: auto; font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+#events > * { border-top: 1px solid #edf0f1; padding-block: 4px; }
+aside { grid-area: controls; align-self: start; }
+aside section { display: grid; gap: 8px; padding: 12px 14px; }
+aside section:first-child { padding-block: 9px; }
+@media (min-width: 541px) {
+  aside section:first-child { grid-template-columns: 1fr 1fr; }
+  aside section:first-child :is(h2, #message) { grid-column: 1 / -1; }
+  aside section:first-child .fields { grid-template-columns: auto minmax(0,1fr) 48px; gap: 5px; }
+  aside section:first-child :is(button,input) { min-height: 32px; padding: 4px; font-size: 13px; }
+  aside section:nth-child(2) { grid-template-columns: 1fr 1fr; }
+  aside section:nth-child(2) .fields { grid-template-columns: auto minmax(0,1fr) auto; }
+  aside section:nth-child(2) .axes { grid-row: 2 / 4; }
+  aside section:nth-child(2) .pair button { min-height: 44px; }
+  aside section:last-child { grid-template-columns: 1fr 1fr; }
+  aside section:last-child h2 { padding-right: 10px; }
+  #joints { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (min-width: 1280px) { #joints {grid-template-columns:repeat(7,minmax(0,1fr));} }
+aside section + section { border-top: 1px solid var(--line); }
+.pair, .axes, .fields { display: grid; gap: 8px; align-items: center; }
+.pair { grid-template-columns: 1fr 1fr; }
+.axes { grid-template-columns: repeat(3,1fr); }
+.fields { grid-template-columns: auto minmax(0,1fr) 70px; color: var(--muted); font-size: 13px; }
+.fields span { text-align: center; }
+button, input { min-width: 0; min-height: 38px; padding: 6px 8px; border: 1px solid #bdcbd0; border-radius: 5px; color: inherit; background: white; font-size: 14px; }
+input { text-align: right; color: #192c32; }
+button { font-family: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.axes button { font: 600 17px var(--mono); min-height: 44px; color: var(--accent); background: #f1faf8; }
+button:enabled:hover { border-color: var(--accent); background: #e3f5f1; }
+button:enabled:active { transform: translateY(1px); }
+:focus-visible { outline: 3px solid #218d86; outline-offset: 2px; }
+#acquire:enabled { color: white; background: var(--accent); border-color: var(--accent); }
+#acquire:enabled:hover { background: #005d55; }
+#stop { color: #ab2828; background: #fff4f3; border-color: #e1a9a6; min-height: 44px; }
+#stop::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: currentColor; }
+#stop:enabled:hover { background: #b92727; color: white; }
+button:disabled, .axes button:disabled { background: #f4f6f7; color: #77878c; border-color: var(--line); cursor: not-allowed; }
+#stop:disabled { opacity: .55; }
+#message { color: var(--accent); font-size: 13px; overflow-wrap: anywhere; }
+#message:empty { display: none; }
+@media (max-width: 1050px) {
+  main, .toolbar { padding-inline: 14px; }
+  main { gap: 12px; }
+  #joints { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .session div { min-width: 76px; padding-inline: 10px; }
+  .readings dd { font-size: 16px; }
+}
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0,1fr); grid-template-areas: 'cameras' 'controls' 'telemetry' 'log'; grid-template-rows: auto; padding-block: 12px; }
+  .toolbar { gap: 10px; justify-content: space-between; }
+  .session { width: 100%; display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr; }
+  .session div { min-width: 0; padding-inline: 8px; }
+  .session div:first-child { border: 0; padding-left: 0; }
+  button, input { min-height: 44px; }
+  input { font-size: 16px; }
+}
+@media (max-width: 540px) {
+  main, .toolbar { padding-inline: 10px; }
+  h1 { font-size: 17px; }
+  h1 small { font-size: 12px; margin-left: 2px; }
+  .cameras { gap: 6px; }
+  figcaption { padding: 6px; font-size: 12px; min-height: 30px; }
+  figcaption small { display: none; }
+  .telemetry, .log, aside section { padding: 12px; }
+  .readings { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #joints { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+/* Shared workspace */
+:root {--accent:#106c62;--muted:#566575;--line:#e1e6ea;background:#f6f8fa;color:#172630;line-height:1.55}
+[hidden],.sessionBar:has(#status[hidden]) {display:none!important}
+.symbols {position:absolute}
+.ic {width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.toolbar,.sessionBar,main {width:100%;max-width:1440px;margin:auto;padding-inline:4%}
+.toolbar {min-height:68px;gap:32px;padding-block:10px}
+h1,nav a,#language,#addTask,.filters,.filters label,.sessionBar {display:flex;align-items:center;gap:8px}
+h1 {border:0;padding:0;font-size:18px}
+h1>.ic {width:33px;height:33px;padding:6px;background:var(--accent);color:white;border-radius:8px}
+h1>span {line-height:1.2}
+h1>span small {display:block;margin:2px 0 0;font-size:12px;max-width:180px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+nav a {padding:9px 14px;border-radius:7px;font-size:13px}
+#language {margin-left:auto;border:0;color:var(--muted);font-size:13px}
+.sessionBar {padding-block:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+#consoleTask {min-width:0;max-width:100%;width:320px;padding:8px 10px;background:white;color:inherit;font-size:14px;font-weight:600}
+@media(max-width:760px){#consoleTask {width:100%}}
+#currentTaskName {font-size:16px;line-height:1.4;max-width:100%;overflow-wrap:anywhere;margin-right:6px}
+.session {gap:16px;align-items:center}.session div {display:flex;align-items:center;gap:10px;min-width:0;padding-inline:16px 0}
+button,input,select,textarea {border-radius:7px;border-color:#d7dfe4;font:inherit}
+button {font-size:13px;font-weight:600;transition:background .15s,color .15s}
+button.primary,.primary:enabled {padding:10px 17px;background:var(--accent);color:white;border:0;box-shadow:0 1px 2px #16372e26}
+button.primary:enabled:hover,#acquire:enabled:hover {background:#07534b}
+#simList:not([hidden]) {padding-block:38px}
+#batchBar,#batchActions,#batchBar label,#batchActions button {display:flex;align-items:center;gap:8px}
+#batchBar,#batchActions {flex-wrap:wrap}
+#batchBar {min-height:40px;margin:0 0 10px;padding:0 16px;color:var(--muted);font-size:13px}
+#batchBar label {cursor:pointer}#selectedCount {color:var(--accent)}
+#batchActions {margin-left:auto}#batchActions button {padding:6px 10px;min-height:34px}
+#batchActions [data-op=delete] {color:#ab2828;border-color:#ecc6c6;background:#fff7f7}
+#simList input[type=checkbox] {width:16px;height:16px;min-height:0;flex:none;margin:0;accent-color:var(--accent);cursor:pointer}
+#simList #tasks td:first-child {position:relative;padding-left:46px}
+#tasks .taskCheck {position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+#simList #tasks tr.selected {background:#eaf7f4}
+#batchResult:not(:empty),#listError:not(:empty){margin:10px 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#batchResult {color:var(--accent)}
+@media(max-width:900px){#batchBar {padding:0 9px}#tasks .taskCheck {left:9px}#simList #tasks td:first-child {padding-left:36px}#batchActions {margin-left:0}}
+.listHead {margin-bottom:24px}.listHead h2,#guideTitle {font-size:25px;gap:12px;justify-content:flex-start}
+#total {font:600 13px var(--mono);background:#e5ebef;padding:4px 8px;border-radius:6px}
+.filters {gap:12px;margin-bottom:16px}
+.filters label,.filters select {height:40px;padding:0 12px;background:white;border:1px solid #d7dfe4;color:var(--muted);font-size:13px}
+.filters label {border-radius:7px;min-width:0;width:310px}.filters label:focus-within {border-color:var(--accent)}
+#searchTask {flex:1;border:0;padding:0;text-align:left;outline:none;font:inherit}
+#sync {margin-left:auto;color:var(--muted);font-size:12px}
+#sync:not(:empty):before,#tasks span:before {content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:2px}
+#sync:not(:empty):before {background:#13a16e;box-shadow:0 0 0 3px #dcf5ea}
+.tableWrap {border:1px solid var(--line);border-radius:8px;margin:0}
+#simList th {font-size:12px;font-weight:550;background:#f0f3f6;color:var(--muted)}
+#simList td {padding-block:18px;font-size:13px;color:#455362}
+#simList tr:last-child td {border:0}
+#simList td:first-child a {display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;font-size:14px;color:#182b36}
+#tasks td:first-child svg {grid-row:span 2;width:37px;height:37px;padding:9px;background:#e6f4f1;color:var(--accent);border-radius:8px}
+#tasks small {font:12px var(--mono);color:#69798a}
+#tasks span {font-size:12px;padding:4px 9px;border-radius:15px;color:#546578;background:#eff2f6;font-weight:550}
+#tasks .running {color:#096946;background:#dcf7e9}#tasks .finished {color:#2a579d;background:#eaf1ff}
+#tasks .paused {color:#925511;background:#fff3d9}#tasks .error {color:#ae3535;background:#ffeaea}
+#simList :is(th,td):last-child {text-align:right}
+#simList td button {min-height:30px;width:30px;margin-left:3px;vertical-align:middle;color:#627285}
+#simList td button:last-child:hover {color:#b83333;background:#ffeded}
+#simList td:last-child a {margin-right:8px;font-size:13px}
+#emptyList {background:white;padding:68px 12px;font-size:15px;border-bottom:1px solid var(--line)}
+#newTask {width:min(420px,92%);border:0;border-radius:8px;padding:26px;color:inherit;box-shadow:0 18px 60px #142d4133}
+#newTask::backdrop {background:#14233266}
+#createTask {display:grid;gap:14px;justify-content:stretch}#createTask h2 {font-size:19px}
+#createTask input {width:100%;text-align:left}#createTask div {text-align:right}#createError {color:#ac2b2b}
+#consoleView,#toolsView {padding-block:20px;gap:16px}
+#toolsView {gap:1px}#toolsView section {padding:22px}#toolList button {padding:9px;gap:5px;flex-wrap:wrap}
+#toolList h3 {font-size:12px;color:var(--accent);border-top:1px solid var(--line);padding-top:14px}
+#toolList code {font-size:11px}#toolsView pre,#tutorialView pre {border-radius:6px;background:#eff3f6}
+#tutorialView:not([hidden]) {margin:24px auto;padding:32px;line-height:1.8}#tutorialView section {margin-top:26px;padding-top:22px}
+#guideMode {padding:8px;margin-left:8px;background:white}
+figure,aside,.telemetry,.log {border-radius:8px}figcaption {padding:12px 16px;font-size:14px}
+@media(max-width:1080px){.toolbar,.sessionBar,main {padding-inline:2%}.toolbar {gap:12px}nav a {padding:8px}.session div {display:block}}
+@media(max-width:900px){#simList :is(td,th){padding-inline:9px}#simList td:first-child {min-width:115px}.toolbar {gap:8px}.session {margin:0;gap:6px}.sessionBar {justify-content:space-between}.session div {padding-left:10px}#toolsView section {padding:14px}}
+@media(max-width:760px){nav {order:3;width:100%;justify-content:space-between}nav a {gap:5px;padding:8px 5px}body:has(.session:not([hidden])) h1 small {max-width:26vw}#simList:not([hidden]){padding-block:24px}#simList thead {display:none}#simList tbody,#simList table {display:block}#simList tr {display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:16px;border-bottom:1px solid var(--line)}#simList td {padding:0;border:0}#simList td:first-child {grid-column:span 2}#simList td:nth-child(3){grid-area:1/3;text-align:right}#simList td:nth-child(4):after {content:' steps'}html:lang(zh) #simList td:nth-child(4):after {content:' 步'}#simList td:last-child {grid-column:1/-1}#sync {display:none}.listHead h2 {font-size:20px}.filters label {flex:1}#tutorialView:not([hidden]){padding:16px;margin-top:10px}.cameras,.cameras.archived {grid-template-columns:1fr}.listHead {gap:8px}.sessionBar .session {grid-template-columns:1.3fr .7fr 1fr 1.2fr}}
+@media(max-width:480px){nav a .ic {display:none}.primary:enabled {padding-inline:10px}#consoleView .readings {grid-template-columns:1fr 1fr}.tableWrap {overflow:auto}#total{display:none}.sessionBar dd {font-size:12px}.sessionBar dt {font-size:11px}}
+/* MCP reference: stable tool identifiers and scrollable JSON examples. */
+#toolsView {grid-template: auto / minmax(276px, 27%) minmax(0, 1fr) minmax(0, 1fr);gap:12px}
+#toolsView section {border:1px solid var(--line);border-radius:9px;padding:16px}
+#toolsView #toolSearch {width:100%;text-align:left;padding:9px 12px}
+#toolsView #toolList button {display:grid;grid-template-columns:1fr auto;gap:3px 6px;text-align:left;min-height:36px;padding:8px 6px;font-size:12px}
+#toolsView #toolList code {margin:0;order:0;width:auto;font:600 12px var(--mono);color:inherit;overflow-wrap:anywhere}
+#toolsView #toolList small {font-size:11px}
+#toolName {display:block;color:var(--accent);font:600 13px/1.6 var(--mono);overflow-wrap:anywhere}
+#inputFields>div,#outputFields>div {display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px solid #edf0f3;font-size:12px}
+#inputFields small,#outputFields small {text-align:right}
+#toolsView pre,#toolsView textarea {font:12px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#toolsView :is(#toolHint,#exampleNote,#toolStatus){font-size:12px}
+#toolsView #toolHint:not(:empty){color:#97551a}
+#toolsView #toolResult a{display:inline-block;margin-right:12px;color:var(--accent)}
+#toolsView #toolTarget {font-size:13px}
+#toolsView section:first-child {align-self:start;display:flex;flex-direction:column}
+#toolsView #toolList {min-height:0;overflow:auto}
+@media(min-width:711px){
+  #toolsView section:first-child {position:sticky;top:86px;max-height:calc(100dvh - 106px)}
+}
+@media(max-width:1050px){#toolsView {grid-template: auto auto / 276px minmax(0,1fr)}#toolsView section:first-child {grid-row:span 2}}
+@media(max-width:710px){#toolsView {grid-template:auto / minmax(0,1fr)}#toolsView section:first-child {grid-row:auto}#toolsView #toolList {max-height:240px}}
+#toolAvailability:empty {display:none}
+#toolsView #toolAvailability {font-size:12px;color:#8a4c12;background:#fff4dc;border-radius:5px;padding:7px}
+#toolsView #taskLabel {display:block;font-weight:600}
+#toolsView #toolList button[data-preview] code::after {content:' ◌';color:#a26016}
+#toolsView #toolList button[aria-pressed=true]{background:#e3f5f1;color:var(--accent)}
